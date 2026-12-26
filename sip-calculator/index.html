@@ -24,8 +24,142 @@
 
   <div class="cta-box">
     <strong>Coming soon on the App Store</strong>
-    <p>This page will be updated with the direct App Store download link once the app is live.</p>
+    <p>This page will be updated with the direct App Store download link once the app is live. Try the live Step-Up SIP &amp; SWP calculator below — runs 100% in your browser.</p>
   </div>
+
+  <section class="studio-box" aria-label="Interactive SIP and Step-Up Wealth Calculator">
+    <div class="studio-header">
+      <span class="studio-eyebrow">Interactive Preview · Wealth Atelier</span>
+    </div>
+
+    <div class="kpi-grid" aria-live="polite">
+      <div class="kpi-tile">
+        <div class="kpi-label">Future Corpus</div>
+        <div class="kpi-value" id="sip-corpus">₹4.97 Cr</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">Today's Purchasing Power</div>
+        <div class="kpi-value" id="sip-real">₹1.55 Cr</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">Total Invested</div>
+        <div class="kpi-value" id="sip-invested">₹1.72 Cr</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">SWP Monthly @ 6%</div>
+        <div class="kpi-value" id="sip-swp">₹2.49 L/mo</div>
+      </div>
+    </div>
+
+    <div class="chart-frame">
+      <svg id="sip-chart" viewBox="0 0 640 210" role="img" aria-label="SIP growth chart showing total invested versus wealth gained"></svg>
+      <div class="chart-legend">
+        <span><span class="legend-dot" style="background:#0a66c2"></span>Total Corpus</span>
+        <span><span class="legend-dot" style="background:#16794f"></span>Real Value (Inflation Adjusted)</span>
+        <span><span class="legend-dot" style="background:#9ca3af"></span>Amount Invested</span>
+      </div>
+    </div>
+
+    <div class="control-grid">
+      <div class="control-row">
+        <label for="sip-monthly"><span>Monthly SIP</span><span class="val" id="sip-monthly-val">₹25,000</span></label>
+        <input id="sip-monthly" type="range" min="2000" max="200000" step="1000" value="25000">
+      </div>
+      <div class="control-row">
+        <label for="sip-stepup"><span>Annual Step-Up</span><span class="val" id="sip-stepup-val">10%</span></label>
+        <input id="sip-stepup" type="range" min="0" max="25" step="1" value="10">
+      </div>
+      <div class="control-row">
+        <label for="sip-years"><span>Investment Horizon</span><span class="val" id="sip-years-val">20 yrs</span></label>
+        <input id="sip-years" type="range" min="3" max="35" step="1" value="20">
+      </div>
+      <div class="control-row">
+        <label for="sip-rate"><span>Expected Return</span><span class="val" id="sip-rate-val">12%</span></label>
+        <input id="sip-rate" type="range" min="6" max="18" step="0.5" value="12">
+      </div>
+      <div class="control-row">
+        <label for="sip-infl"><span>Inflation Rate</span><span class="val" id="sip-infl-val">6%</span></label>
+        <input id="sip-infl" type="range" min="2" max="10" step="0.5" value="6">
+      </div>
+    </div>
+
+    <p class="studio-note">Illustrative math only — not investment advice. Runs 100% locally in your browser with zero tracking.</p>
+  </section>
+
+  <script>
+  (function () {
+    const el = (id) => document.getElementById(id);
+    const fmtINR = (v) => {
+      if (v >= 1e7) return '₹' + (v / 1e7).toFixed(2) + ' Cr';
+      if (v >= 1e5) return '₹' + (v / 1e5).toFixed(2) + ' L';
+      return '₹' + Math.round(v).toLocaleString('en-IN');
+    };
+
+    function render() {
+      const m0 = Number(el('sip-monthly').value);
+      const step = Number(el('sip-stepup').value) / 100;
+      const yrs = Number(el('sip-years').value);
+      const rate = Number(el('sip-rate').value) / 100;
+      const infl = Number(el('sip-infl').value) / 100;
+
+      el('sip-monthly-val').textContent = '₹' + m0.toLocaleString('en-IN');
+      el('sip-stepup-val').textContent = Math.round(step * 100) + '%';
+      el('sip-years-val').textContent = yrs + ' yrs';
+      el('sip-rate-val').textContent = (rate * 100).toFixed(1).replace(/\.0$/, '') + '%';
+      el('sip-infl-val').textContent = (infl * 100).toFixed(1).replace(/\.0$/, '') + '%';
+
+      const rM = rate / 12;
+      let corpus = 0, invested = 0, monthly = m0;
+      const pts = [{ y: 0, corpus: 0, real: 0, invested: 0 }];
+
+      for (let y = 1; y <= yrs; y++) {
+        for (let m = 0; m < 12; m++) {
+          corpus = (corpus + monthly) * (1 + rM);
+          invested += monthly;
+        }
+        const real = corpus / Math.pow(1 + infl, y);
+        pts.push({ y, corpus, real, invested });
+        monthly *= (1 + step);
+      }
+
+      const last = pts[pts.length - 1];
+      const swpMonthly = (last.corpus * 0.06) / 12;
+      el('sip-corpus').textContent = fmtINR(last.corpus);
+      el('sip-real').textContent = fmtINR(last.real);
+      el('sip-invested').textContent = fmtINR(last.invested);
+      el('sip-swp').textContent = fmtINR(swpMonthly) + '/mo';
+
+      const W = 640, H = 210, padL = 16, padR = 76, padT = 16, padB = 26;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const maxY = Math.max(last.corpus, 1);
+      const sx = (y) => padL + (y / Math.max(1, yrs)) * plotW;
+      const sy = (v) => padT + plotH - (v / maxY) * plotH;
+
+      let grid = '';
+      for (let i = 0; i <= 3; i++) {
+        const val = (maxY / 3) * i;
+        const y = sy(val).toFixed(1);
+        grid += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="currentColor" stroke-opacity="0.12" />';
+        grid += '<text x="' + (W - padR + 6) + '" y="' + (Number(y) + 4) + '" font-size="11" fill="currentColor" fill-opacity="0.6">' + (i === 0 ? '0' : fmtINR(val)) + '</text>';
+      }
+      [0, Math.round(yrs / 2), yrs].forEach((y) => {
+        grid += '<text x="' + sx(y).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity="0.6">Yr ' + y + '</text>';
+      });
+
+      const line = (key) => pts.map((p) => sx(p.y).toFixed(1) + ',' + sy(p[key]).toFixed(1)).join(' ');
+      const area = line('corpus') + ' ' + sx(yrs).toFixed(1) + ',' + (H - padB) + ' ' + padL + ',' + (H - padB);
+
+      el('sip-chart').innerHTML = grid
+        + '<polygon points="' + area + '" fill="#0a66c2" fill-opacity="0.12" />'
+        + '<polyline fill="none" stroke="#9ca3af" stroke-width="1.8" stroke-dasharray="4 3" points="' + line('invested') + '" />'
+        + '<polyline fill="none" stroke="#16794f" stroke-width="2.2" points="' + line('real') + '" />'
+        + '<polyline fill="none" stroke="#0a66c2" stroke-width="2.6" stroke-linecap="round" points="' + line('corpus') + '" />';
+    }
+
+    ['sip-monthly', 'sip-stepup', 'sip-years', 'sip-rate', 'sip-infl'].forEach((id) => el(id).addEventListener('input', render));
+    render();
+  })();
+  </script>
 
   <h2>What it includes</h2>
   <ul>

@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="canonical" href="https://kbj-apps.github.io/tailfile/">
 </head>
-<body>
+<body class="print-er">
   <nav class="top">
     <a class="brand" href="../index.html">KBJ Apps</a>
     <div class="links">
@@ -24,8 +24,94 @@
 
   <div class="cta-box">
     <strong>Coming soon on the App Store</strong>
-    <p>This page will be updated with the direct App Store download link once TailFile is live.</p>
+    <p>This page will be updated with the direct App Store download link once TailFile is live. Try building a printable Emergency Vet Pass below — nothing leaves your browser.</p>
   </div>
+
+  <section class="studio-box" aria-label="Interactive Emergency Vet Pass Builder">
+    <div class="studio-header studio-controls-print-hide">
+      <span class="studio-eyebrow">Interactive Preview · ER Vet Pass</span>
+      <button type="button" class="pill-btn active" id="tf-print">Print / Save PDF</button>
+    </div>
+
+    <div class="er-card-preview">
+      <div class="er-card-header">
+        <div>
+          <strong id="tf-out-name" style="font-size:1.2rem;">Milo</strong>
+          <span id="tf-out-species" style="color:var(--muted);margin-left:0.4rem;">Golden Retriever · 28 kg</span>
+        </div>
+        <span class="er-badge">ER Vet Pass</span>
+      </div>
+      <dl class="er-grid">
+        <div>
+          <dt>Known Allergies</dt>
+          <dd id="tf-out-allergies">Chicken protein</dd>
+        </div>
+        <div>
+          <dt>Active Medications</dt>
+          <dd id="tf-out-meds">Apoquel 16mg (1× daily, morning)</dd>
+        </div>
+        <div>
+          <dt>Primary Vet / ER Clinic</dt>
+          <dd id="tf-out-vet">City Paws Vet · 555-0192</dd>
+        </div>
+        <div>
+          <dt>Microchip ID</dt>
+          <dd id="tf-out-chip">985-112-004-882-910</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="control-grid studio-controls-print-hide">
+      <div class="control-row">
+        <label for="tf-name">Pet Name</label>
+        <input id="tf-name" type="text" value="Milo" maxlength="40">
+      </div>
+      <div class="control-row">
+        <label for="tf-species">Breed &amp; Weight</label>
+        <input id="tf-species" type="text" value="Golden Retriever · 28 kg" maxlength="50">
+      </div>
+      <div class="control-row">
+        <label for="tf-allergies">Known Allergies</label>
+        <input id="tf-allergies" type="text" value="Chicken protein" maxlength="80">
+      </div>
+      <div class="control-row">
+        <label for="tf-meds">Active Medications</label>
+        <input id="tf-meds" type="text" value="Apoquel 16mg (1× daily, morning)" maxlength="90">
+      </div>
+      <div class="control-row">
+        <label for="tf-vet">Primary Vet / ER Phone</label>
+        <input id="tf-vet" type="text" value="City Paws Vet · 555-0192" maxlength="70">
+      </div>
+      <div class="control-row">
+        <label for="tf-chip">Microchip ID</label>
+        <input id="tf-chip" type="text" value="985-112-004-882-910" maxlength="40">
+      </div>
+    </div>
+
+    <p class="studio-note studio-controls-print-hide">Nothing you type is sent or saved anywhere. In the TailFile iOS app, your ER Vet Pass stays offline on iPhone and Apple Watch with dose reminders and PDF binder storage.</p>
+  </section>
+
+  <script>
+  (function () {
+    const map = [
+      ['tf-name', 'tf-out-name', 'Pet Name'],
+      ['tf-species', 'tf-out-species', '—'],
+      ['tf-allergies', 'tf-out-allergies', 'None recorded'],
+      ['tf-meds', 'tf-out-meds', 'None recorded'],
+      ['tf-vet', 'tf-out-vet', 'Add clinic contact'],
+      ['tf-chip', 'tf-out-chip', 'Not listed']
+    ];
+    map.forEach(([inId, outId, fallback]) => {
+      const inp = document.getElementById(inId);
+      const out = document.getElementById(outId);
+      inp.addEventListener('input', () => {
+        const v = inp.value.trim();
+        out.textContent = v || fallback;
+      });
+    });
+    document.getElementById('tf-print').addEventListener('click', () => window.print());
+  })();
+  </script>
 
   <h2>What TailFile helps you organize</h2>
   <ul>
