@@ -84,7 +84,13 @@
       </div>
     </div>
 
-    <p class="studio-note">Illustrative math only — not investment advice. Runs 100% locally in your browser with zero tracking.</p>
+    <div class="share-row">
+      <button type="button" class="pill-btn" id="sip-copy-link">Copy Plan Link</button>
+      <span class="share-hint" id="sip-copy-status">Anyone with this link sees these numbers.</span>
+      <input type="text" readonly class="share-fallback" id="sip-copy-fallback" hidden aria-label="Plan link">
+    </div>
+
+    <p class="studio-note">Illustrative math only. Not investment advice. Runs locally in your browser with zero tracking.</p>
   </section>
 
   <script>
@@ -157,7 +163,65 @@
         + '<polyline fill="none" stroke="#0a66c2" stroke-width="2.6" stroke-linecap="round" points="' + line('corpus') + '" />';
     }
 
+    function applyHashState() {
+      const raw = window.location.hash.replace(/^#/, '');
+      if (!raw) return;
+      const params = new URLSearchParams(raw);
+      const setSlider = (id, key) => {
+        const valStr = params.get(key);
+        if (valStr === null || valStr === '') return;
+        const num = Number(valStr);
+        if (!Number.isFinite(num)) return;
+        const input = el(id);
+        input.value = String(num);
+        input.value = input.value;
+      };
+      setSlider('sip-monthly', 'm');
+      setSlider('sip-stepup', 'su');
+      setSlider('sip-years', 'y');
+      setSlider('sip-rate', 'r');
+      setSlider('sip-infl', 'i');
+      render();
+    }
+
+    function buildShareURL() {
+      const p = new URLSearchParams();
+      p.set('v', '1');
+      p.set('m', el('sip-monthly').value);
+      p.set('su', el('sip-stepup').value);
+      p.set('y', el('sip-years').value);
+      p.set('r', el('sip-rate').value);
+      p.set('i', el('sip-infl').value);
+      const base = window.location.href.split('#')[0];
+      return base + '#' + p.toString();
+    }
+
+    el('sip-copy-link').addEventListener('click', () => {
+      const url = buildShareURL();
+      const status = el('sip-copy-status');
+      const fallback = el('sip-copy-fallback');
+      try { window.history.replaceState(null, '', '#' + url.split('#')[1]); } catch (_) {}
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          status.textContent = 'Link copied. Anyone with this link sees these numbers.';
+          fallback.hidden = true;
+        }).catch(() => {
+          fallback.value = url;
+          fallback.hidden = false;
+          fallback.select();
+          status.textContent = 'Select and copy the link below. Anyone with it sees these numbers.';
+        });
+      } else {
+        fallback.value = url;
+        fallback.hidden = false;
+        fallback.select();
+        status.textContent = 'Select and copy the link below. Anyone with it sees these numbers.';
+      }
+    });
+
     ['sip-monthly', 'sip-stepup', 'sip-years', 'sip-rate', 'sip-infl'].forEach((id) => el(id).addEventListener('input', render));
+    window.addEventListener('hashchange', applyHashState);
+    applyHashState();
     render();
   })();
   </script>

@@ -91,7 +91,13 @@
       <button type="button" class="pill-btn" id="shock-trim" aria-pressed="false">Trim Expenses 15%</button>
     </div>
 
-    <p class="studio-note">Illustrative math only — not financial advice. Runs 100% locally in your browser. Full Monte Carlo &amp; saved scenarios ship in the iOS app.</p>
+    <div class="share-row">
+      <button type="button" class="pill-btn" id="fl-copy-link">Copy Plan Link</button>
+      <span class="share-hint" id="fl-copy-status">Anyone with this link sees these numbers.</span>
+      <input type="text" readonly class="share-fallback" id="fl-copy-fallback" hidden aria-label="Plan link">
+    </div>
+
+    <p class="studio-note">Illustrative math only. Not financial advice. Runs locally in your browser. Full Monte Carlo &amp; saved scenarios ship in the iOS app.</p>
   </section>
 
   <script>
@@ -215,16 +221,94 @@
         + fireMark;
     }
 
+    const ALLOWED_SHOCKS = new Set(['crash', 'coast', 'trim']);
+
+    function setShockState(key, active) {
+      shocks[key] = Boolean(active);
+      const btn = el('shock-' + key);
+      if (btn) {
+        btn.classList.toggle('active', shocks[key]);
+        btn.setAttribute('aria-pressed', String(shocks[key]));
+      }
+    }
+
+    function applyHashState() {
+      const raw = window.location.hash.replace(/^#/, '');
+      if (!raw) return;
+      const params = new URLSearchParams(raw);
+      const c = (params.get('c') || '').toUpperCase();
+      if (Object.hasOwn(CONFIG, c)) {
+        applyCurrency(c);
+      }
+      const setSlider = (id, key) => {
+        const valStr = params.get(key);
+        if (valStr === null || valStr === '') return;
+        const num = Number(valStr);
+        if (!Number.isFinite(num)) return;
+        const input = el(id);
+        input.value = String(num);
+        input.value = input.value;
+      };
+      setSlider('fl-age', 'a');
+      setSlider('fl-save', 's');
+      setSlider('fl-exp', 'e');
+      setSlider('fl-nw', 'n');
+
+      const xRaw = params.get('x');
+      if (xRaw !== null) {
+        const requested = new Set(xRaw.split(',').filter((k) => ALLOWED_SHOCKS.has(k)));
+        ALLOWED_SHOCKS.forEach((k) => setShockState(k, requested.has(k)));
+      }
+      render();
+    }
+
+    function buildShareURL() {
+      const p = new URLSearchParams();
+      p.set('v', '1');
+      p.set('c', curr);
+      p.set('a', el('fl-age').value);
+      p.set('s', el('fl-save').value);
+      p.set('e', el('fl-exp').value);
+      p.set('n', el('fl-nw').value);
+      const activeShocks = ['crash', 'coast', 'trim'].filter((k) => shocks[k]);
+      if (activeShocks.length) p.set('x', activeShocks.join(','));
+      const base = window.location.href.split('#')[0];
+      return base + '#' + p.toString();
+    }
+
+    el('fl-copy-link').addEventListener('click', () => {
+      const url = buildShareURL();
+      const status = el('fl-copy-status');
+      const fallback = el('fl-copy-fallback');
+      try { window.history.replaceState(null, '', '#' + url.split('#')[1]); } catch (_) {}
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          status.textContent = 'Link copied. Anyone with this link sees these numbers.';
+          fallback.hidden = true;
+        }).catch(() => {
+          fallback.value = url;
+          fallback.hidden = false;
+          fallback.select();
+          status.textContent = 'Select and copy the link below. Anyone with it sees these numbers.';
+        });
+      } else {
+        fallback.value = url;
+        fallback.hidden = false;
+        fallback.select();
+        status.textContent = 'Select and copy the link below. Anyone with it sees these numbers.';
+      }
+    });
+
     ['fl-age', 'fl-save', 'fl-exp', 'fl-nw'].forEach((id) => el(id).addEventListener('input', render));
     document.querySelectorAll('[data-curr]').forEach((b) => b.addEventListener('click', () => applyCurrency(b.dataset.curr)));
     [['shock-crash', 'crash'], ['shock-coast', 'coast'], ['shock-trim', 'trim']].forEach(([id, key]) => {
       el(id).addEventListener('click', () => {
-        shocks[key] = !shocks[key];
-        el(id).classList.toggle('active', shocks[key]);
-        el(id).setAttribute('aria-pressed', String(shocks[key]));
+        setShockState(key, !shocks[key]);
         render();
       });
     });
+    window.addEventListener('hashchange', applyHashState);
+    applyHashState();
     render();
   })();
   </script>

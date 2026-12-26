@@ -289,6 +289,32 @@ footer .footer-links {
   margin: 0.75rem 0 0;
 }
 
+.share-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 0.9rem;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+.share-hint {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.share-fallback {
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font: 0.82rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
 .er-card-preview {
   background: var(--bg);
   border: 2px solid #c94a38;
