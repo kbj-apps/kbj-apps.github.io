@@ -309,6 +309,8 @@ footer .footer-links {
 
 .er-badge {
   display: inline-block;
+  white-space: nowrap;
+  flex-shrink: 0;
   background: #c94a38;
   color: #ffffff;
   font-size: 0.75rem;
