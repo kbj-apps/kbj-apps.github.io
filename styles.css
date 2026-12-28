@@ -366,6 +366,46 @@ footer .footer-links {
   font-weight: 600;
 }
 
+/* Screenshot strip: 3 phones side by side, swipeable row on narrow screens (CSS only) */
+.shots { margin: 2rem 0; }
+.shots h2 { margin-top: 0; }
+.shot-strip {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+.shot-strip img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+@media (max-width: 560px) {
+  .shot-strip {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 62%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory; /* WHY: each swipe stops on a whole phone, no JS needed */
+    padding-bottom: 0.5rem;
+  }
+  .shot-strip li { scroll-snap-align: start; }
+}
+
+.card-shot {
+  display: block;
+  width: 84px;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  margin: 0 0 0.85rem;
+}
+
 /* Print only the ER Vet Pass card on the TailFile page; other pages print normally */
 @media print {
   body.print-er > *:not(.studio-box) { display: none !important; }

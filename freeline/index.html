@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Freeline — Private Offline FIRE Calculator for iPhone</title>
+  <title>Freeline: Private Offline FIRE Calculator for iPhone</title>
   <meta name="description" content="Calculate your FIRE number, Coast FIRE age, and retirement readiness offline on iPhone. No account, no bank login, no subscription.">
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -21,16 +21,28 @@
 
   <span class="badge">iPhone · Offline · One-Time Purchase</span>
   <h1>Freeline: Private FIRE Calculator</h1>
-  <p class="lead">Model early retirement, spending phases, and market downturns directly on your iPhone — with no account, no bank linking, and no monthly subscription.</p>
+  <p class="lead">Model early retirement, spending phases, and market downturns directly on your iPhone, with no account, no bank linking, and no monthly subscription.</p>
 
   <div class="cta-box">
     <strong>Coming soon on the App Store</strong>
-    <p>Freeline is currently in App Store review. Try the interactive Freedom Runway preview below — everything runs locally in your browser with zero tracking.</p>
+    <p>This page will be updated with the direct App Store download link once Freeline is live. Try the interactive Freedom Runway preview below. Everything runs locally in your browser with zero tracking.</p>
   </div>
+
+  <section class="shots" aria-label="Freeline screenshots">
+    <h2>A look inside Freeline</h2>
+    <ul class="shot-strip">
+    <li><img src="img/01.webp" width="600" height="1304" loading="lazy" decoding="async"
+      alt="Freeline dashboard showing a Freedom Age of 43 for a Full FIRE target, with Lean, Barista, Coast, Full and Fat tiers. Caption: Know when work becomes optional."></li>
+    <li><img src="img/02.webp" width="600" height="1304" loading="lazy" decoding="async"
+      alt="Freeline Scenarios screen comparing Spend Less, Save More and a demo plan, each with its own Freedom Age. Caption: Try every what-if."></li>
+    <li><img src="img/03.webp" width="600" height="1304" loading="lazy" decoding="async"
+      alt="Freeline savings rate ruler set to 50 percent, showing a Freedom Age of 45. Caption: Watch your age move live."></li>
+    </ul>
+  </section>
 
   <section class="studio-box" aria-label="Interactive Freedom Runway Calculator">
     <div class="studio-header">
-      <span class="studio-eyebrow">Interactive Preview · Horizon Compass</span>
+      <span class="studio-eyebrow">Interactive Preview · Freedom Runway</span>
       <div class="pill-group" role="group" aria-label="Currency">
         <button type="button" class="pill-btn active" data-curr="USD" aria-pressed="true">USD ($)</button>
         <button type="button" class="pill-btn" data-curr="INR" aria-pressed="false">INR (₹)</button>
@@ -179,7 +191,7 @@
       }
 
       el('fl-fire-age').textContent = fireAge ? 'Age ' + fireAge : 'Age 85+';
-      el('fl-coast-age').textContent = coastAge ? 'Age ' + coastAge : '—';
+      el('fl-coast-age').textContent = coastAge ? 'Age ' + coastAge : 'Not reached';
       el('fl-target').textContent = fmt(fireTarget, cfg);
       el('fl-median').textContent = fmt(pts[pts.length - 1].p50, cfg);
 
@@ -330,7 +342,7 @@
   </ul>
 
   <footer>
-    <div>For educational planning only — not financial advice.</div>
+    <div>For educational planning only, not financial advice.</div>
     <div class="footer-links">
       <a href="support.html">Support &amp; FAQ</a>
       <a href="privacy.html">Privacy Policy</a>
