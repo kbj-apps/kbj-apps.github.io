@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Terno: Private Offline Outfit Planner for iPhone, with a Free Colour Check</title>
+  <meta name="description" content="Check if your outfit colours work together, then plan looks from your own clothes with Terno. Works offline, no account, your photos stay on your iPhone.">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://kbj-apps.github.io/terno/">
+  <style>
+    .swatches{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+    .swatch{width:34px;height:34px;border-radius:50%;border:1px solid var(--border);cursor:pointer;padding:0}
+    .swatch[aria-pressed="true"]{outline:3px solid var(--accent);outline-offset:2px}
+    .slot-label{font-weight:600;margin:0}
+  </style>
+</head>
+<body>
+  <nav class="top">
+    <a class="brand" href="../index.html">KBJ Apps</a>
+    <div class="links">
+      <a href="./">Terno</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy</a>
+    </div>
+  </nav>
+
+  <span class="badge">iPhone · Offline · No account</span>
+  <h1>Terno: get dressed from the clothes you already own.</h1>
+  <p class="lead">Photograph your clothes, build outfits, plan your week and check a new piece before you buy it. Everything stays on your iPhone.</p>
+
+  <div class="cta-box">
+    <strong>Coming soon on the App Store</strong>
+    <p>Free to use, with optional Terno Pro. Requires iOS 17 or later. English only.</p>
+  </div>
+
+  <section class="studio-box">
+    <div class="studio-header">
+      <div><span class="studio-eyebrow">Free tool</span>
+      <h2>Outfit colour check</h2></div>
+    </div>
+    <p>Pick a colour for each piece. This uses the same colour rules as the app. Nothing you choose is sent or saved anywhere.</p>
+    <p class="slot-label">Top: <span id="name-top"></span></p>
+    <div class="swatches" id="slot-top" role="group" aria-label="Top colour"></div>
+    <p class="slot-label">Bottom: <span id="name-bottom"></span></p>
+    <div class="swatches" id="slot-bottom" role="group" aria-label="Bottom colour"></div>
+    <p class="slot-label">Shoes: <span id="name-shoes"></span></p>
+    <div class="swatches" id="slot-shoes" role="group" aria-label="Shoe colour"></div>
+    <div class="kpi-grid" aria-live="polite">
+      <div class="kpi-tile"><div class="kpi-label">Colour score</div><div class="kpi-value" id="score"></div></div>
+      <div class="kpi-tile"><div class="kpi-label">Verdict</div><div class="kpi-value" id="verdict"></div></div>
+    </div>
+    <p id="reason" aria-live="polite"></p>
+    <p class="studio-note">This checks colour only. In the app, the score also weighs how dressy the pieces are and the weather.</p>
+  </section>
+
+  <section class="shots" aria-label="Terno screenshots">
+    <h2>A look inside Terno</h2>
+    <ul class="shot-strip">
+      <li><img src="img/01.webp" width="600" height="1305" loading="lazy" decoding="async" alt="Terno Studio showing a white shirt, olive trousers and black shoes with a harmony score"></li>
+      <li><img src="img/02.webp" width="600" height="1305" loading="lazy" decoding="async" alt="Terno Closet with tops on a rail, hats and watches on a shelf"></li>
+      <li><img src="img/03.webp" width="600" height="1305" loading="lazy" decoding="async" alt="Terno Plan screen with a seven day strip and an outfit suggestion button"></li>
+    </ul>
+  </section>
+
+  <h2>What you can do with Terno</h2>
+  <ul>
+    <li><strong>Studio:</strong> Swipe tops, bottoms and shoes into outfits, with a score and a one line reason.</li>
+    <li><strong>Check Before You Buy:</strong> See if you already own something similar and how many outfits a new piece would open up.</li>
+    <li><strong>Plan:</strong> A seven day strip, trips with packing lists and a 10x10 challenge.</li>
+    <li><strong>Your own rules:</strong> Tell Terno what you never wear together.</li>
+    <li><strong>Private by design:</strong> No account, no ads, no analytics. Terno does not collect your data.</li>
+  </ul>
+
+  <h2>Pricing</h2>
+  <table>
+    <thead><tr><th>Plan</th><th>Price</th><th>What you get</th></tr></thead>
+    <tbody>
+      <tr><td>Free</td><td>$0</td><td>Your closet and outfits, 1 trip, 3 active style rules, a preview of Check Before You Buy and Closet Gaps</td></tr>
+      <tr><td>Pro Monthly</td><td>$5.99 a month</td><td>Unlimited trips and rules, full Check Before You Buy and Closet Gaps</td></tr>
+      <tr><td>Pro Yearly</td><td>$34.99 a year</td><td>Same as Monthly, with a 2 week free trial for new subscribers</td></tr>
+      <tr><td>Pro Lifetime</td><td>$89.99 once</td><td>Same features, no renewal</td></tr>
+    </tbody>
+  </table>
+  <p>US prices. The App Store shows your local price. Monthly and Yearly renew until you cancel in your Apple Account settings.</p>
+
+  <h2>Compare</h2>
+  <ul>
+    <li><a href="alternatives/whering.html">Terno vs Whering</a></li>
+    <li><a href="alternatives/acloset.html">Terno vs Acloset</a></li>
+    <li><a href="alternatives/stylebook.html">Terno vs Stylebook</a></li>
+  </ul>
+
+  <h2>Practical Guides</h2>
+  <ul>
+    <li><a href="guides/how-to-check-if-colours-match.html">How to check if outfit colours match</a></li>
+    <li><a href="guides/10x10-capsule-wardrobe-challenge.html">The 10x10 wardrobe challenge, step by step</a></li>
+    <li><a href="guides/check-before-you-buy-clothes.html">What to check before you buy another piece</a></li>
+    <li><a href="guides/private-offline-wardrobe-app.html">What a private wardrobe app should not need from you</a></li>
+  </ul>
+
+  <footer>
+    <div>KBJ Apps · Independent iOS software</div>
+    <div class="footer-links">
+      <a href="support.html">Support &amp; FAQ</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="../index.html">All KBJ Apps</a>
+    </div>
+  </footer>
+
+  <script>
+  (function(){
+    // Mirrors the colour rules in the app (ColorNamer and HarmonyEngine).
+    var PALETTE=[["White","#F5F5F2"],["Grey","#808080"],["Black","#151515"],["Navy","#1F2A44"],["Blue","#2F6FD0"],["Sky","#8CC4EA"],["Teal","#1F8A8A"],["Green","#2E8B45"],["Olive","#5A6B36"],["Sand","#CBB68F"],["Camel","#A98A5B"],["Brown","#5C3D22"],["Mustard","#C99A1E"],["Orange","#E57A22"],["Red","#C22B2B"],["Wine","#6A1B2E"],["Pink","#E88BB0"],["Purple","#7A45B0"]];
+    var NEUTRAL={"White":1,"Grey":1,"Black":1,"Navy":1,"Sand":1,"Camel":1,"Brown":1};
+
+    function hsl(hex){
+      var r=parseInt(hex.slice(1,3),16)/255,g=parseInt(hex.slice(3,5),16)/255,b=parseInt(hex.slice(5,7),16)/255;
+      var max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min,h=0,l=(max+min)/2;
+      if(d>0.0001){
+        if(max===r)h=((g-b)/d)%6;else if(max===g)h=(b-r)/d+2;else h=(r-g)/d+4;
+        h*=60;if(h<0)h+=360;
+      }
+      return {h:h,l:l};
+    }
+
+    function score(picks){ // picks: [top, bottom, shoes], each [name, hex]
+      var accents=picks.filter(function(p){return !NEUTRAL[p[0]];});
+      var names=[];
+      (accents.length?accents:picks).forEach(function(p){if(names.indexOf(p[0])<0)names.push(p[0]);});
+      var bonus=Math.min(Math.abs(hsl(picks[0][1]).l-hsl(picks[1][1]).l),0.4)*0.2;
+      var pair=names.slice(0,2).join(" and ");
+      if(!accents.length)return [0.86+bonus,"All neutrals: calm and easy to wear anywhere."];
+      if(accents.length===1)return [0.9+bonus,names[0]+" stands out on a neutral base."];
+      if(names.length>2)return [0.45,"Too many colours at once. Keep one or two and let neutrals carry the rest."];
+      var hues=accents.map(function(p){return hsl(p[1]).h;}),widest=0;
+      hues.forEach(function(a,i){hues.slice(i+1).forEach(function(b){
+        var gap=Math.abs(a-b)%360;widest=Math.max(widest,gap>180?360-gap:gap);
+      });});
+      if(names.length===1)pair=names[0]+" with "+names[0].toLowerCase();
+      if(widest<35)return [0.88,pair+" sit side by side on the colour wheel, so they blend."];
+      if(widest>=150)return [0.84,pair+" sit opposite on the colour wheel, a classic contrast."];
+      if(widest>=105)return [0.72,pair+" are far apart on the colour wheel. Bold, but it holds."];
+      return [0.5,pair+" compete. Swap one for a neutral."];
+    }
+
+    var picked={top:PALETTE[0],bottom:PALETTE[8],shoes:PALETTE[2]};
+    function render(){
+      var result=score([picked.top,picked.bottom,picked.shoes]);
+      var n=Math.min(100,Math.round(result[0]*100));
+      document.getElementById("score").textContent=n;
+      document.getElementById("verdict").textContent=n>=84?"Works well":n>=70?"Bold":"Rethink";
+      document.getElementById("reason").textContent=result[1];
+      ["top","bottom","shoes"].forEach(function(slot){
+        document.getElementById("name-"+slot).textContent=picked[slot][0];
+        var buttons=document.getElementById("slot-"+slot).children;
+        for(var i=0;i<buttons.length;i++)buttons[i].setAttribute("aria-pressed",String(PALETTE[i]===picked[slot]));
+      });
+    }
+    ["top","bottom","shoes"].forEach(function(slot){
+      PALETTE.forEach(function(colour){
+        var b=document.createElement("button");
+        b.type="button";b.className="swatch";b.style.background=colour[1];
+        b.setAttribute("aria-label",colour[0]);b.title=colour[0];
+        b.addEventListener("click",function(){picked[slot]=colour;render();});
+        document.getElementById("slot-"+slot).appendChild(b);
+      });
+    });
+    render();
+  })();
+  </script>
+</body>
+</html>
